@@ -113,8 +113,6 @@ National Museum of American History,DC,US,38.891262,-77.030159
 National Capital Planning Commission,DC,US,38.89042,-77.06974
 National Air and Space Museum,DC,US,38.887806,-77.019844
 Arlington National Cemetery,DC,US,38.8794,-77.0738
-Palacio Nacional de Mexico,DL,US,19.4325129,-99.1302948
-Centro Historico Mexico City,DL,US,19.4329945,-99.1319238
 Rainbow Falls Hilo AK,HI,US,19.7194808,-155.1095939
 Mauna Kea Hilo Big Island Hawaii,HI,US,19.824758,-155.4733555
 Kīlauea Big Island,HI,US,19.4138647,-155.275811
@@ -204,8 +202,10 @@ Museo Nacional de Antropologia,DF,MX,19.4261524,-99.1866516
 Mexico City Mexico,DF,MX,19.3207722,-99.1514678
 Zocalo Mexico City,DL,MX,19.4327166,-99.1331597
 Paseo de la Reforma Mexico,DL,MX,19.437388,-99.145975
-Coyoacan Mexico City,DL,MX,193498606.0,-99.1619751
+Palacio Nacional de Mexico,DL,MX,19.4325129,-99.1302948
+Coyoacan Mexico City,DL,MX,19.3498606,-99.1619751
 Chapultepec Castle Mexico City,DL,MX,19.4204632,-99.1820866
+Centro Historico Mexico City,DL,MX,19.4329945,-99.1319238
 Bosque de Chapultepec Mexico City,DL,MX,19.4043915,-99.2185654
 Milan City Italy,MI,IT,45.4641943,9.1896346
 Vatican Museums Rome City,RM,IT,41.8948385,12.5842085
