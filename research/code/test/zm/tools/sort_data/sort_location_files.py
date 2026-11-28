@@ -50,7 +50,7 @@ def validate_lat_lon(df):
     #df_invalid = df[~(is_valid)]
    
     # # Keep only valid rows
-    valid_df = df[df['is_valid']].copy()
+    #valid_df = df[df['is_valid']].copy()
 
     # # Inspect invalid rows to see what went wrong
     invalid_df = df[~df['is_valid']]
