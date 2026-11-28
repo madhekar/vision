@@ -41,17 +41,15 @@ def validate_lat_lon(df):
     valid_country = df['country'].notna()
 
     #df['is_valid'] = (valid_lat_lon & valid_name & valid_state & valid_country).all()
-    valid_mask = (valid_lat_lon & valid_name & valid_state & valid_country) #.all()
+    valid_mask = (valid_lat_lon & valid_name & valid_state & valid_country)
 
     invalid_df = df[~valid_mask]
 
     if invalid_df.empty:
-        print("No invalid rows found")
+        print("  No invalid rows found")
     else:    
-        print("Invalid Rows found in data for above file")
+        print("  *** Invalid Rows found ***")
         print(invalid_df)
-
-    #print(df_invalid)
 
 def sort_locations(loc_folder):
 
@@ -60,19 +58,18 @@ def sort_locations(loc_folder):
   # Get all CSV files in the folder (non-recursive)
   csv_files = list(folder.glob("*.csv"))
 
+  print("Validation & Sort Location Data Files Tool:")
   for i, lfile in enumerate(csv_files):
 
         df = pd.read_csv(lfile, names=['name', 'state', 'country', 'latitude', 'longitude'])
 
-        print(f"\n{i + 1}. Validating and Sorting a location file: {lfile.name}:")
+        print(f"\n{i + 1}. {lfile.name}:")
 
         validate_lat_lon(df)
 
         df_sorted = df.sort_values(by=['country', 'state', 'name'], ascending=[False, True,False])
 
         df_sorted.to_csv(lfile.name, header=False, index=False)
-
-
 
 if __name__=="__main__":
     sort_locations("/users/bhal/work/vision/research/code/test/zm/schema/base_data/locations")
