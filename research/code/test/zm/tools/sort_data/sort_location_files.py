@@ -35,7 +35,8 @@ def sort_locations(loc_folder):
   # Get all CSV files in the folder (non-recursive)
   csv_files = list(folder.glob("*.csv"))
 
-  print("Validation & Sort Location Data Files Tool:")
+  print("*** Validation & Sort Location Data Files Tool ***")
+
   for i, lfile in enumerate(csv_files):
 
         df = pd.read_csv(lfile, names=['name', 'state', 'country', 'latitude', 'longitude'])
@@ -48,5 +49,7 @@ def sort_locations(loc_folder):
 
         df_sorted.to_csv(lfile.name, header=False, index=False)
 
+  print("**************************************************")
 if __name__=="__main__":
     sort_locations("/users/bhal/work/vision/research/code/test/zm/schema/base_data/locations")
+    sort_locations("/users/bhal/work/vision/research/code/test/zm/schema/base_data/user-specific")
