@@ -1,30 +1,6 @@
 import pandas as pd
 from pathlib import Path
 
-
-'''
-name - not na, or empty
-state - not na, two char length
-country - not na,
-lat - between -80 and 80 and not null
-lon - between -180 and 180 and not null
-
-# 1. Check allowed set of values
-valid_status = df["status"].isin(["active", "pending", "closed"])
-
-# 2. Check numeric range
-valid_age = df["age"].between(0, 120)
-
-# 3. Check non-null & pattern match
-valid_email = df["email"].notna() & df["email"].str.contains(r"@", na=False)
-
-# Verify if entire DataFrame passes
-is_valid = (valid_status & valid_age & valid_email).all()
-
-# Extract only the rows that failed validation
-invalid_rows = df[~(valid_status & valid_age & valid_email)]
-
-'''
 def validate_lat_lon(df):
     # Convert to numeric (non-numeric values become NaN)
     lat = pd.to_numeric(df['latitude'], errors='coerce')
@@ -50,6 +26,7 @@ def validate_lat_lon(df):
     else:    
         print("  *** Invalid Rows found ***")
         print(invalid_df)
+
 
 def sort_locations(loc_folder):
 
