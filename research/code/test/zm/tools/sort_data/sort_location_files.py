@@ -16,7 +16,6 @@ def validate_lat_lon(df):
 
     valid_country = df['country'].notna()
 
-    #df['is_valid'] = (valid_lat_lon & valid_name & valid_state & valid_country).all()
     valid_mask = (valid_lat_lon & valid_name & valid_state & valid_country)
 
     invalid_df = df[~valid_mask]
@@ -50,6 +49,7 @@ def sort_locations(loc_folder):
         df_sorted.to_csv(lfile.name, header=False, index=False)
 
   print("**************************************************")
+
 if __name__=="__main__":
     sort_locations("/users/bhal/work/vision/research/code/test/zm/schema/base_data/locations")
     sort_locations("/users/bhal/work/vision/research/code/test/zm/schema/base_data/user-specific")
