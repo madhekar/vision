@@ -106,7 +106,7 @@ def b_write_comment(dl):
             im = Image.open(row["img"])
             e_data = im.getexif()
             im_type = b'ASCII\x00\x00\x00' + row['type'].encode('utf-8')
-            print(f'im_type: {im_type}')
+            #print(f'im_type: {im_type}')
             e_data[0x9286] = im_type
             im.save(row["img"], exif=e_data)
         except Exception as e:
@@ -122,7 +122,7 @@ def is_valid_size_and_score(args, img):
             h, w = im.size
 
             if w < width_lmt or h < height_lmt:
-                print(f"eliminated: {img} {h}:{w}")
+                sm.add_messages('quality', f"w| eliminated: {img} {h}:{w}")
                 return img
             
             im_tensor = transform(im).unsqueeze(0).to(device)
@@ -134,9 +134,9 @@ def is_valid_size_and_score(args, img):
             res = img if f_score > threshold else ""
             return res
         else:
-            sm.add_messages('quality', 'e| unable to load - NULL - Invalid image')
+            sm.add_messages('quality', f'e| unable to load null or low quality image at {img}')
       except Exception as e:
-                sm.add_messages("quality", f"e| error: {e} occurred while opening the image: {os.path.join(img[0], img[1])}")
+                sm.add_messages("quality", f"e| exception, {e} occurred while opening the image: {os.path.join(img[0], img[1])}")
       return ""    
 
 fm, pp, cm, device = fti.load_filter_model()
@@ -289,7 +289,8 @@ def execute(source_name, filter_list, retro_quality):
                 filter_list
             )
         except Exception as e:
-            st.error(f'exception: {e} occurred in execute function') 
+            sm.add_messages("quality", f'e| exception: {e} occurred in quality execute function') 
+
         processing_duration = int(time.time() - start)
         print(f"processing duration: {processing_duration} seconds")
         sm.add_messages("quality", f"s| processing duration: {processing_duration} seconds")

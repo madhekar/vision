@@ -409,7 +409,7 @@ def remove_empty_files_and_folders(root_folder, size_limit=10):
                     except (OSError, SyntaxError) as e:
                         print(f'error removing file {fp}: {e}')  
             except (OSError, SyntaxError) as e:
-                print(f'bad or corrupt file{fp}: {e}')
+                print(f'bad or corrupt file- {fp}: {e}')
                 os.remove(fp)
              
         if not os.listdir(dpath):
