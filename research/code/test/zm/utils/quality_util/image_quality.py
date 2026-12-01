@@ -205,7 +205,8 @@ def archive_images(image_path, archive_path, quality_filter_img_list):
 
         print(f"\n\n saved {round(space_saved / 1000000)} mb of Space, {image_cnt} images archived.")
         sm.add_messages("quality",f"s| saved {round(space_saved / 1000000)} mb of Space, {image_cnt} images archived.")
-        ss.remove_empty_image_files_and_folders(image_path)
+
+        ss.remove_empty_files_and_folders(image_path)
     else:
         print("no quality or filtered images Found.:)")
         sm.add_messages("quality", "s| no quality or filtered images Found.")
@@ -250,7 +251,7 @@ def iq_work_flow(image_dir_path, archive_path, threshold,image_size_limit, image
         #pool.join()
     #print(result)
     archive_images( image_dir_path, archive_path, result)
-    ss.remove_empty_image_files_and_folders(image_dir_path)
+    ss.remove_empty_files_and_folders(image_dir_path)
 
 def execute(source_name, filter_list, retro_quality):
     result = "success"
@@ -295,7 +296,7 @@ def execute(source_name, filter_list, retro_quality):
         print(f"processing duration: {processing_duration} seconds")
         sm.add_messages("quality", f"s| processing duration: {processing_duration} seconds")
 
-        ss.remove_empty_image_files_and_folders(input_image_path_updated)
+        ss.remove_empty_files_and_folders(input_image_path_updated)
 
     except Exception as e:
         sm.add_messages("quality", f"e| Exception occurred {e}")
