@@ -275,10 +275,6 @@ def editLocations(files, page, batch_size, row_size, modality="I"):
     
     lat, lon, dt, label = "","","",""
     for image in batch:
-        # if parent != Path(image).parent.name:
-        #     parent = Path(image).parent.name
-        #     st.divider()
-        #     scolor = next(color_values)
 
         with grid[col]:
             c1, c2 = st.columns([1.0, 1.0], gap="small", vertical_alignment="top")
@@ -289,19 +285,12 @@ def editLocations(files, page, batch_size, row_size, modality="I"):
                 lon = st.session_state.df.at[image, "GPSLongitude"]
                 dt = st.session_state.df.at[image, "DateTimeOriginal"]
                 label = os.path.basename(image)
-                # if parent != Path(image).parent.name:
-                #    parent = Path(image).parent.name
-                #    scolor = next(color_values)
-                   
             else:
                 #st.session_state.vdf.reset_index()
                 lat = st.session_state.vdf.at[image, "GPSLatitude"]
                 lon = st.session_state.vdf.at[image, "GPSLongitude"]
                 dt = st.session_state.vdf.at[image, "CreateDate"]
                 label = os.path.basename(image)    
-                # if parent != Path(image).parent.name:
-                #    parent = Path(image).parent.name
-                #    scolor = next(color_values)
 
             if lat != "-" and lon != '-':
                 if modality == "I":
