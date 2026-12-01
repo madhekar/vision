@@ -111,10 +111,7 @@ def b_write_comment(dl):
             im.save(row["img"], exif=e_data)
         except Exception as e:
             print(f"Exception in updating exif metadata in : {row['img']} - {e}")
-            sm.add_messages(
-                "quality",
-                f"e| Exception in updating exif metadata in : {row['img']} - {e}",
-            )
+            sm.add_messages("quality",f"e| Exception in updating exif metadata in : {row['img']} - {e}")
       
 def is_valid_size_and_score(args, img):
       threshold, size_lmt, width_lmt, height_lmt = args
@@ -137,7 +134,7 @@ def is_valid_size_and_score(args, img):
             res = img if f_score > threshold else ""
             return res
         else:
-            sm.add_messages('quality', 'e| unable to load - NULL / Invalid image')
+            sm.add_messages('quality', 'e| unable to load - NULL - Invalid image')
       except Exception as e:
                 sm.add_messages("quality", f"e| error: {e} occurred while opening the image: {os.path.join(img[0], img[1])}")
       return ""    
@@ -183,6 +180,7 @@ def is_valid_file_type(filter_types, img):
 
     except Exception as e:
         print(f"exception in prep_img_infer: {e}")
+        sm.add_messages('quality',f"e| exception in prep_img_infer: {e}")
     #print(f'***{filter_types} key {img_type} {img} {ret_img}')    
     return (ret_img, store_type)    
 
@@ -214,10 +212,10 @@ def archive_images(image_path, archive_path, quality_filter_img_list):
 
 
 def iq_work_flow(image_dir_path, archive_path, threshold,image_size_limit, image_width_limit, image_height_limit,chunk_size, filter_list):
-    print(f"%%% {filter_list}")
+    #print(f"%%% {filter_list}")
     str_filter = ' '.join(filter_list)
     nfiles = len(mu.getFiles(image_dir_path))
-    print(f'---> nfiles: {nfiles}')
+    #print(f'---> nfiles: {nfiles}')
     img_iterator = mu.getRecursive(image_dir_path,  chunk_size)
     result = []
     with tqdm(total=nfiles, desc='detecting poor quality files', unit='items', unit_scale=True) as pbar:
@@ -226,8 +224,8 @@ def iq_work_flow(image_dir_path, archive_path, threshold,image_size_limit, image
             for il in img_iterator:
                   if len(il) > 0:
                     fres = list(map(partial(is_valid_file_type, str_filter), il))
-                    print("***", fres)
-                    #
+                    #print("***", fres)
+                    
                     rfes, sfes = [], []
                     for e in fres:
                         if e[0]:
@@ -246,11 +244,11 @@ def iq_work_flow(image_dir_path, archive_path, threshold,image_size_limit, image
                       if comr != "":
                         result.append(comr)
 
-                    print(f'combined (quality & filtered): {res} len of batch: {len(il)}')
+                    #print(f'combined (quality & filtered): {res} len of batch: {len(il)}')
                     pbar.update(len(il))
         #pool.close()
         #pool.join()
-    print(result)
+    #print(result)
     archive_images( image_dir_path, archive_path, result)
     ss.remove_empty_image_files_and_folders(image_dir_path)
 
