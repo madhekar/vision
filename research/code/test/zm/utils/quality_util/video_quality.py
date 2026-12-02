@@ -24,7 +24,7 @@ def vq_work_flow(video_dir_path, chunk_size):
             for il in vid_iterator:
                   if len(il) > 0:
                     fres = list(map(check_video_quality, il))
-                    print("***", fres)
+                    #print("***", fres)
                     print(f'combined (quality & filtered): {res} len of batch: {len(il)}')
                     pbar.update(len(il))
         #pool.close()

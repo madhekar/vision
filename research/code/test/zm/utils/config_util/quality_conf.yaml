@@ -2,7 +2,7 @@ quality:
   input_image_path: /data/input-data/img/
   input_video_path: /data/input-data/video/
   archive_quality_path: /data/input-data/error/img/quality
-  image_quality_threshold: 6.0
+  image_quality_threshold: 7.0
   image_size_limit: 200000
   image_width_limit: 1920
   image_height_limit: 1080
