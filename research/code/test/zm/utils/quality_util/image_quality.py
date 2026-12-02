@@ -221,7 +221,6 @@ def iq_work_flow(image_dir_path, archive_path, threshold,image_size_limit, image
     result = []
     with tqdm(total=nfiles, desc='detecting poor quality files', unit='items', unit_scale=True) as pbar:
         #async with Pool(processes=chunk_size) as pool:
-            res=[]
             for il in img_iterator:
                   if len(il) > 0:
                     fres = list(map(partial(is_valid_file_type, str_filter), il))
@@ -249,7 +248,7 @@ def iq_work_flow(image_dir_path, archive_path, threshold,image_size_limit, image
                     pbar.update(len(il))
         #pool.close()
         #pool.join()
-    #print(result)
+    print("Result ===>",result)
     archive_images( image_dir_path, archive_path, result)
     ss.remove_empty_files_and_folders(image_dir_path)
 
