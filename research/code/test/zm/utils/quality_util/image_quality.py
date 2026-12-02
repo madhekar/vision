@@ -116,12 +116,12 @@ def b_write_comment(dl):
 def is_valid_size_and_score(args, img):
       threshold, size_lmt, width_lmt, height_lmt = args
       try:  
-        if img is not None and os.path.getsize(img) > size_lmt:
+        if img is not None:
             im = Image.open(img).convert("RGB")
 
             h, w = im.size
 
-            if w < width_lmt or h < height_lmt:
+            if w < width_lmt or h < height_lmt or os.path.getsize(img) < size_lmt:
                 sm.add_messages('quality', f"w| file: {img} does not qualify min width x height: {width_lmt} x {height_lmt} limits - actual dimentions: {h} x {w}")
                 return img
             
@@ -131,7 +131,7 @@ def is_valid_size_and_score(args, img):
 
             print(f'{img} :: {h}:{w} :: {f_score} :: {threshold}')
 
-            res = img if f_score <= threshold else ""  # lower is better
+            res = img if f_score > threshold else ""  # lower is better
             return res
         else:
             sm.add_messages('quality', f'e| unable to load null or low quality image at {img}')
