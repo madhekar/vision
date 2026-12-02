@@ -74,6 +74,7 @@ def create_missing_metadata(fname, root):
             print(f'--> {ilist}')
             with ExifTool() as et:
                 mdata = et.get_metadata(*ilist)
+                print(f"^^^ {mdata}")
                 f.write(mdata)
     f.close()
 
