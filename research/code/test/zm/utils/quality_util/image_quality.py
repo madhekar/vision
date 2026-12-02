@@ -122,7 +122,7 @@ def is_valid_size_and_score(args, img):
             h, w = im.size
 
             if w < width_lmt or h < height_lmt:
-                sm.add_messages('quality', f"w| eliminated: {img} {h}:{w}")
+                sm.add_messages('quality', f"w| file: {img} does not qualify min width x height: {width_lmt} x {height_lmt} limits - actual dimentions: {h} x {w}")
                 return img
             
             im_tensor = transform(im).unsqueeze(0).to(device)
