@@ -228,15 +228,15 @@ def iq_work_flow(image_dir_path, archive_path, threshold,image_size_limit, image
                     
                     rfes, sfes = [], []
                     for e in fres:
-                        if e[0]:
-                            rfes.append(e[0])
-                        else:
+                        #if e[0]:
+                        rfes.append(e[0])
+                        if not e[0]:
                             sfes.append({'img': e[1].split("::")[0], 'type': e[1].split("::")[1]})    
-                    # update image types using exif api        
-                    b_write_comment(sfes)
+                            # update image types using exif api        
+                            b_write_comment(sfes)
  
                     qres = list(map(partial(is_valid_size_and_score, [threshold, image_size_limit, image_width_limit, image_height_limit]),il))
-                    print(f"*-* {qres}") 
+                    #print(f"*-* {qres}") 
                     #print(f'filter {rfes}:{sfes} quality {qres}')
 
                     for fr, qr in zip(rfes, qres):
