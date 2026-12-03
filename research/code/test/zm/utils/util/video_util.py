@@ -330,7 +330,7 @@ def corp_detect_and_crop_video(i_vid):
         ]
         # Capture stderr because FFmpeg prints logs there
 
-        result = subprocess.run(detect_cmd, stderr=subprocess.PIPE, text=True)
+        result = subprocess.run(detect_cmd, stderr=subprocess.PIPE, text=True, check=False)
         print(f"video: {i_vid} *** {result.stdout} *** {result.stderr}")
 
         # Extract the last recommended crop value using regex
