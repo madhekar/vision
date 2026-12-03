@@ -345,7 +345,7 @@ def exe():
             if st.button("Validation Check", use_container_width=True, type='primary'):
 
                 with st.status('validate', expanded=True) as sc1c:
-                    st.write('validation check starting...')
+                    st.write(f'validation check starting for {user_source_selected}...')
                     results = dl.execute(user_source_selected) #test_validate_sqdm(npar)
                     if results == "success":
                         sc1c.update(label='validation complete', state='complete')
@@ -359,7 +359,7 @@ def exe():
         # with c2c:
             if  st.button("Duplicate Check", use_container_width=True, type='primary'):
                 with st.status('duplicate', expanded=True) as sc2c:
-                    st.write('duplicate check starting...')
+                    st.write(f'duplicate check starting for {user_source_selected}...')
                     results = cnn.execute(user_source_selected) #kdd.execute(user_source_selected)#test_duplicate_sqdm(npar)
                     if results == "success":
                         sc2c.update(label='duplicate complete', state='complete')
@@ -374,7 +374,7 @@ def exe():
         with img_q:        
             if st.button("Img Quality Check", use_container_width=True, type="primary"):
                 with st.status(label="quality", expanded=True) as sc3c:
-                    st.write("image quality check starting...")
+                    st.write(f"image quality check starting for {user_source_selected}...")
                     results = iq.execute(user_source_selected, filter_selection, retro)
                     if results == 'success':
                         sc3c.update(label="image quality complete", state="complete")
@@ -384,7 +384,7 @@ def exe():
         with vid_q:
             if st.button("Vid Quality Check", use_container_width=True, type="primary"):
                 with st.status(label="quality", expanded=True) as sc3c:
-                    st.write("video quality check / fix starting...")
+                    st.write(f"video quality check / fix starting for {user_source_selected}...")
                     results = vq.execute(user_source_selected, filter_selection, retro)
                     if results == 'success':
                         sc3c.update(label="video quality complete", state="complete")
@@ -400,7 +400,7 @@ def exe():
         with img_m:
             if st.button("Metadata Check", use_container_width=True, type="primary"):
                 with st.status(label='metadata', expanded=True) as sc4c:
-                    st.write("metadata check starting...")
+                    st.write(f"metadata check starting for {user_source_selected}...")
                     results = mm.execute(user_source_selected)  # test_metadata_sqdm(npar)
                     if results == "success":
                         sc4c.update(label="metadata complete", state="complete")
@@ -410,7 +410,7 @@ def exe():
         with vid_m:
             if st.button("Video Metadata Check", use_container_width=True, type="primary"):
                 with st.status(label='metadata', expanded=True) as sc4c:
-                    st.write("metadata check starting...")
+                    st.write(f"metadata check starting for {user_source_selected}...")
                     results = emvm.execute(user_source_selected)  # test_metadata_sqdm(npar)
                     if results == "success":
                         sc4c.update(label="metadata complete", state="complete")

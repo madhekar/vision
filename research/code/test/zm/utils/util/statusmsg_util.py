@@ -46,3 +46,9 @@ def show_all_msgs_by_type(tmsg):
             st.warning(str(v))    
         else:
             st.info(str(v))    
+
+def reset_status():
+    st.session_state.msgs['validate'] = ""
+    st.session_state.msgs['duplicate'] = ""            
+    st.session_state.msgs['quality'] = ""
+    st.session_state.msgs['metadata'] = "" 
