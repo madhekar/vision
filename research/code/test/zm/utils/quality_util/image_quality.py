@@ -100,7 +100,7 @@ exif_dict['Exif'][37510] = user_comment_bytes
 
 def b_write_comment(dl):
 
-    print(f'dl--- {dl}')
+    #print(f'dl--- {dl}')
     for row in dl:
         try:
             im = Image.open(row["img"])
@@ -240,7 +240,7 @@ def iq_work_flow(image_dir_path, archive_path, threshold,image_size_limit, image
                     #print(f'filter {rfes}:{sfes} quality {qres}')
 
                     for fr, qr in zip(rfes, qres):
-                      print(f"***check final result: {fr} --- {qr}")  
+                      #print(f"***check final result: {fr} --- {qr}")  
                       comr = fr or qr # or ""
                       if comr:
                         result.append(comr)
