@@ -197,7 +197,7 @@ def select_location_by_country_and_state(rdf,default_country, default_state, def
     loc_values = list(s_ffrdf['name'].unique())
     if default_location in loc_values:    
         default_loc = loc_values.index(default_location)
-        selected_location = st.sidebar.selectbox('description', s_ffrdf['name'].unique(), index=default_location)  
+        selected_location = st.sidebar.selectbox('description', s_ffrdf['name'].unique(), index=default_loc)  
     else:
         selected_location = st.sidebar.selectbox('Description', s_ffrdf['name'].unique())      
     
@@ -399,7 +399,7 @@ def execute():
             edit_choice = st.radio("Edit option:", ["image"], horizontal=True, label_visibility="collapsed") 
     modality = "I" if edit_choice == "image" else "V"    
 
-    initialize(smp, smf, mmp, mvmp, mmfile, mmef, hlat, hlon, user_source_selected)
+    initialize(smp, smf, mmp, mvmp, mmfile, mmef, hlat, hlon, user_source_selected, dc, ds, dl)
     
     if modality == "I":
         df = pd.read_csv(img_path) #['SourceFile']
