@@ -177,6 +177,12 @@ def search_fn(rr_model, cImgs, cTxts, cVideos, sqlite_image_path):
                 div[data-baseweb="select"] > div {{
                 background-color: {active_color};
                 }}
+
+                    [data-testid="stFileUploaderDropzone"] {
+                    background-color: #ACB987; /* Custom background color */
+                    border: 2px dashed #38bdf8; /* Custom dashed border */
+                    border-radius: 10px;
+                    }
                 </style>
             """, unsafe_allow_html=True)
 
