@@ -19,6 +19,9 @@ from itertools import cycle
 
 ImageFile.LOAD_TRUNCATED_IMAGES = True
 PIL.Image.MAX_IMAGE_PIXELS = 933120000
+# DEFAULT_COUNTRY = "US"
+# DEFAULT_STATE = "CA"
+# DEFAULT_LOC = "Sage Mesa Carmel Valley"
 
 """
 In Streamlit, you can clear elements from the screen and write new ones by using st.empty() as a placeholder that you can replace dynamically, 
@@ -77,7 +80,7 @@ def remove_initialization_on_device_change():
         del st.session_state["edited_video_attributes"]    
 
 
-def initialize(smp, smf, mmp, mvmp, mmf, mmef, hlat, hlon, user_source):
+def initialize(smp, smf, mmp, mvmp, mmf, mmef, hlat, hlon, user_source, default_country, default_state, default_location):
     try:
 
         if "markers" not in st.session_state:
@@ -177,15 +180,15 @@ def select_location_by_country_and_state(rdf):
 
     with c_country:
       c_values = list(rdf['country'].unique())
-      default_c = c_values.index('US')
+      default_c = c_values.index(DEFAULT_COUNTRY)
       selected_country = st.selectbox('Country', rdf['country'].unique(), index=default_c)
 
     with c_state:
         frdf = rdf[rdf["country"] == selected_country]
         s_frdf = frdf.sort_values(by="state")
         state_values = list(s_frdf["state"].unique())
-        if 'CA' in state_values:
-           default_state = state_values.index('CA')
+        if DEFAULT_STATE in state_values:
+           default_state = state_values.index(DEFAULT_STATE)
            selected_state = st.selectbox("State", state_values, index=default_state)
         else:   
            selected_state = st.selectbox("select state", state_values)
@@ -194,8 +197,8 @@ def select_location_by_country_and_state(rdf):
     ffrdf = frdf[frdf['state'] == selected_state]
     s_ffrdf = ffrdf.sort_values(by='name')
     loc_values = list(s_ffrdf['name'].unique())
-    if 'Sage Mesa Carmel Valley' in loc_values:    
-        default_loc = loc_values.index('Sage Mesa Carmel Valley')
+    if DEFAULT_LOC in loc_values:    
+        default_loc = loc_values.index(DEFAULT_LOC)
         selected_location = st.sidebar.selectbox('description', s_ffrdf['name'].unique(), index=default_loc)  
     else:
         selected_location = st.sidebar.selectbox('Description', s_ffrdf['name'].unique())      
@@ -249,9 +252,7 @@ def showMap(hlat, hlon):
 
         st.session_state['zoom'] = map['zoom']
 
-'''
-/mnt/zmdata/home-media-app/data/input-data/video/GRANDCANYON/27f5e377-04b9-5d21-a4b6-0de5de7eade1/thumbnails/IMGP2372.png
-'''
+
 #@st.cache_data
 def group_paths_by_subfolder(paths: list[str]):
     groups = defaultdict(list)
@@ -431,8 +432,7 @@ def execute():
             background-color: {active_color};
             }}
             </style>
-        """, unsafe_allow_html=True
-            )
+        """, unsafe_allow_html=True)
     files =  d[val]
 
     st.sidebar.subheader("Display Criteria",divider="gray")
@@ -488,7 +488,7 @@ def execute():
     if len(files) > 0:
        editLocations(files, page, batch_size, row_size, modality)
     else:
-       st.info('No missing metadata modalities found!')    
+       st.info(f'No missing metadata modalities found for {user_source_selected}!')    
 
 if __name__ == "__main__":
     execute()
