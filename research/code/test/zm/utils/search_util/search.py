@@ -165,26 +165,21 @@ def search_fn(rr_model, cImgs, cTxts, cVideos, sqlite_image_path):
         max-height: 80vh; 
         overflow-y: auto;
     }
-    </style>
+    #  div[data-baseweb="select"] > div {{
+    #                 background-color: #ACB987;
+    #                 }}
+    
+    #                 [data-testid="stFileUploaderDropzone"],
+    #                     [data-testid="stFileUploader] section  {
+    #                     background-color: #ACB987; !important;
+    #                     border: 2px dashed #38bdf8; 
+    #                     border-radius: 10px;
+    #                     }
+    # </style>
     """,
     unsafe_allow_html=True,
     )
 
-    active_color = "#ACB987" #"#ECEBC5""#C5D4C8" 
-    st.markdown(
-            f""" 
-                <style>
-                div[data-baseweb="select"] > div {{
-                background-color: {active_color};
-                }}
-
-                    [data-testid="stFileUploaderDropzone"] {
-                    background-color: #ACB987; /* Custom background color */
-                    border: 2px dashed #38bdf8; /* Custom dashed border */
-                    border-radius: 10px;
-                    }
-                </style>
-            """, unsafe_allow_html=True)
 
     # define application sidebar
     with st.sidebar:
