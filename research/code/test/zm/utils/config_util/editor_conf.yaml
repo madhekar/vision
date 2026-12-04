@@ -11,3 +11,6 @@ metadata:
   home_longitude: -117.184200
   batch_size_max: 250
   row_size_preset: 7
+  default_country: US
+  default_state: CA
+  default_location: 'Sage Mesa Carmel Valley'

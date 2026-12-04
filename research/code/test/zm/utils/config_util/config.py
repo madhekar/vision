@@ -621,6 +621,10 @@ def editor_config_load():
         home_longitude = dict["metadata"]["home_longitude"]
         batch_size_max = dict["metadata"]["batch_size_max"]
         row_size_preset = dict["metadata"]["row_size_preset"]
+        default_country = dict["metadata"]["default_country"]
+        default_state = dict["metadata"]["default_state"]
+        default_location = dict["metadata"]["default_location"]
+
     return (
         os.path.join(dr, *raw_data_path.split(os.sep)[1:]),
         os.path.join(dr, *static_metadata_path.split(os.sep)[1:]),
@@ -633,7 +637,10 @@ def editor_config_load():
         home_latitude,
         home_longitude,
         batch_size_max,
-        row_size_preset
+        row_size_preset,
+        default_country,
+        default_state,
+        default_location
     )
 """
 

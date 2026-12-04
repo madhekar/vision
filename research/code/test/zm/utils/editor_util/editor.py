@@ -19,9 +19,7 @@ from itertools import cycle
 
 ImageFile.LOAD_TRUNCATED_IMAGES = True
 PIL.Image.MAX_IMAGE_PIXELS = 933120000
-# DEFAULT_COUNTRY = "US"
-# DEFAULT_STATE = "CA"
-# DEFAULT_LOC = "Sage Mesa Carmel Valley"
+
 
 """
 In Streamlit, you can clear elements from the screen and write new ones by using st.empty() as a placeholder that you can replace dynamically, 
@@ -38,8 +36,8 @@ updating their values in st.session_state via a callback function.
 
 user_device = st.empty()
 def get_env():
-    (rdp, smp, smf, mmp, mvmp, mmf, mmff, mmef, hlat, hlon, bsmx,rszp) = config.editor_config_load()
-    return (rdp, smp, smf, mmp, mvmp, mmf, mmff, mmef, hlat, hlon, bsmx, rszp)
+    (rdp, smp, smf, mmp, mvmp, mmf, mmff, mmef, hlat, hlon, bsmx,rszp,dc,ds,dl) = config.editor_config_load()
+    return (rdp, smp, smf, mmp, mvmp, mmf, mmff, mmef, hlat, hlon, bsmx, rszp,dc,ds,dl)
 
 @st.cache_resource
 def metadata_initialize(mmp,us,mmf):
@@ -165,7 +163,7 @@ def update_date_changes(video, col):
     lu.set_video_date(video, dt)
 
 
-def select_location_by_country_and_state(rdf):
+def select_location_by_country_and_state(rdf,default_country, default_state, default_location):
     print(f"rdf: {rdf}")
     c_location_type, c_country, c_state = st.sidebar.columns([.13,.1,.1], gap="small")
     
@@ -180,15 +178,15 @@ def select_location_by_country_and_state(rdf):
 
     with c_country:
       c_values = list(rdf['country'].unique())
-      default_c = c_values.index(DEFAULT_COUNTRY)
+      default_c = c_values.index(default_country)
       selected_country = st.selectbox('Country', rdf['country'].unique(), index=default_c)
 
     with c_state:
         frdf = rdf[rdf["country"] == selected_country]
         s_frdf = frdf.sort_values(by="state")
         state_values = list(s_frdf["state"].unique())
-        if DEFAULT_STATE in state_values:
-           default_state = state_values.index(DEFAULT_STATE)
+        if default_state in state_values:
+           default_state = state_values.index(default_state)
            selected_state = st.selectbox("State", state_values, index=default_state)
         else:   
            selected_state = st.selectbox("select state", state_values)
@@ -197,9 +195,9 @@ def select_location_by_country_and_state(rdf):
     ffrdf = frdf[frdf['state'] == selected_state]
     s_ffrdf = ffrdf.sort_values(by='name')
     loc_values = list(s_ffrdf['name'].unique())
-    if DEFAULT_LOC in loc_values:    
-        default_loc = loc_values.index(DEFAULT_LOC)
-        selected_location = st.sidebar.selectbox('description', s_ffrdf['name'].unique(), index=default_loc)  
+    if default_location in loc_values:    
+        default_loc = loc_values.index(default_location)
+        selected_location = st.sidebar.selectbox('description', s_ffrdf['name'].unique(), index=default_location)  
     else:
         selected_location = st.sidebar.selectbox('Description', s_ffrdf['name'].unique())      
     
@@ -263,8 +261,8 @@ def group_paths_by_subfolder(paths: list[str]):
     return dict(groups)    
 
 #@st.fragment
-def editLocations(files, page, batch_size, row_size, modality="I"):        
-    sindex = select_location_by_country_and_state(st.session_state.df_loc)  
+def editLocations(files, page, batch_size, row_size ,dc, ds, dl, modality="I"):        
+    sindex = select_location_by_country_and_state(st.session_state.df_loc, dc, ds, dl)  
 
     batch = files[(page - 1) * batch_size : page * batch_size]
     grid = st.columns(row_size, gap="small", vertical_alignment="top")
@@ -365,7 +363,7 @@ def editLocations(files, page, batch_size, row_size, modality="I"):
 
 def execute():
 
-    (rdp, smp, smf, mmp, mvmp, mmf, mmff, mmef, hlat, hlon, bsmx, rszp) = get_env()
+    (rdp, smp, smf, mmp, mvmp, mmf, mmff, mmef, hlat, hlon, bsmx, rszp, dc, ds, dl) = get_env()
     modality = 'I'
     if 'global_user_source' not in st.session_state:
         st.session_state['global_user_source'] = ""
@@ -486,7 +484,7 @@ def execute():
     st.sidebar.subheader('Locations', divider='gray')
 
     if len(files) > 0:
-       editLocations(files, page, batch_size, row_size, modality)
+       editLocations(files, page, batch_size, row_size, dc, ds, dl, modality)
     else:
        st.info(f'No missing metadata modalities found for {user_source_selected}!')    
 
