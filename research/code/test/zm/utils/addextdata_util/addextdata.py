@@ -180,6 +180,15 @@ def execute():
     #show external devices in dropdown box
     #st.sidebar.markdown('<p style="font-size: 20px;"> External Data Sources </p>', unsafe_allow_html=True)
     st.sidebar.write("External Data Sources")
+    active_color = "#ACB987" #"#ECEBC5""#C5D4C8" 
+    st.markdown(
+            f""" 
+                <style>
+                div[data-baseweb="select"] > div {{
+                background-color: {active_color};
+                }}
+                </style>
+            """, unsafe_allow_html=True)
     ext_source = st.sidebar.selectbox(label="**External Data Sources**", options=devices_list, label_visibility="collapsed")
     
     #show data already imported data sources extract_user_raw_data_folders

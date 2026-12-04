@@ -422,7 +422,7 @@ def execute():
     folder_keys = list(d.keys())
     idx, val = st.sidebar.selectbox(label="select sub-folder", options=list(enumerate(folder_keys)), format_func=lambda x: f"{x[0]} - {x[1]}"  )
     st.session_state.selectbox_option = folder_keys.index(val)
-    active_color = "#98A869" #"#ECEBC5""#C5D4C8" 
+    active_color = "#ACB987" #"#ECEBC5""#C5D4C8" 
     st.markdown(
         f""" 
             <style>

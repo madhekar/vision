@@ -541,6 +541,17 @@ def execute():
         audio_final_path
     ) = config.vectordb_config_load()
 
+
+    active_color = "#ACB987" #"#ECEBC5""#C5D4C8" 
+    st.markdown(
+            f""" 
+                <style>
+                div[data-baseweb="select"] > div {{
+                background-color: {active_color};
+                }}
+                </style>
+            """, unsafe_allow_html=True)
+
     arc_folder_name = mu.get_foldername_by_datetime()
 
     st.sidebar.subheader("Storage Source", divider="gray")

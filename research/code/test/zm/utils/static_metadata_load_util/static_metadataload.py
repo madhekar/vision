@@ -130,8 +130,17 @@ def execute():
         d = {'location':['default', 'specific'], 'count': [dfl["count"].sum(), dfa['count'].sum()], 'size': [sizel, sizea]}
         df = pd.DataFrame.from_dict(d)
 
-        print(df)
+        #print(df)
         ####
+        active_color = "#ACB987" #"#ECEBC5""#C5D4C8" 
+        st.markdown(
+        f""" 
+            <style>
+            div[data-baseweb="select"] > div {{
+            background-color: {active_color};
+            }}
+            </style>
+        """, unsafe_allow_html=True)
 
         base = (
             alt.Chart(df)

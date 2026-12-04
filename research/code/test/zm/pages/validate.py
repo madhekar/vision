@@ -63,6 +63,16 @@ def exe():
         vectordb_path,
     ) = config.data_validation_config_load()
 
+    active_color = "#ACB987" #"#ECEBC5""#C5D4C8" 
+    st.markdown(
+        f""" 
+            <style>
+            div[data-baseweb="select"] > div {{
+            background-color: {active_color};
+            }}
+            </style>
+        """, unsafe_allow_html=True)
+    
     st.sidebar.subheader("SELECT DATA SOURCE", divider="gray")
     c1,c2 = st.sidebar.columns([.7,.3])
     with c1:

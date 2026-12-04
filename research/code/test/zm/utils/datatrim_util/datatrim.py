@@ -89,17 +89,26 @@ def execute():
     ''' 
     source_list = []
     #source_list = get_external_devices(get_user())
+    active_color = "#ACB987" #"#ECEBC5""#C5D4C8" 
+    st.markdown(
+        f""" 
+            <style>
+            div[data-baseweb="select"] > div {{
+            background-color: {active_color};
+            }}
+            </style>
+        """, unsafe_allow_html=True)
     source_list = ss.extract_user_raw_data_folders(raw_data_path)
     if len(source_list) > 0:
        ext = st.sidebar.selectbox(label="Select Source", options=source_list)
 
 
-    st.sidebar.caption("CHECK FOLDERS TO TRIM",unsafe_allow_html=True)
+    st.sidebar.caption("Check Folders To Trim")
     #placeholder = st.empty()
 
     data = get_path_as_dict( os.path.join(raw_data_path, ext))
     checked= display_folder_tree( data)
-    btrim = st.sidebar.button(label="TRIM FOLDERS",use_container_width=True, type="primary") 
+    btrim = st.sidebar.button(label="Trim Folders",use_container_width=True, type="primary") 
    
     if btrim:
         for rs in checked:

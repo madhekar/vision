@@ -169,6 +169,17 @@ def search_fn(rr_model, cImgs, cTxts, cVideos, sqlite_image_path):
     """,
     unsafe_allow_html=True,
     )
+
+    active_color = "#ACB987" #"#ECEBC5""#C5D4C8" 
+    st.markdown(
+            f""" 
+                <style>
+                div[data-baseweb="select"] > div {{
+                background-color: {active_color};
+                }}
+                </style>
+            """, unsafe_allow_html=True)
+
     # define application sidebar
     with st.sidebar:
 

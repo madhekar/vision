@@ -7,6 +7,16 @@ from utils.config_util import config
 
 (raw_data_path, input_data_path, app_data_path, final_data_path,*_) = config.overview_config_load()
 
+active_color = "#ACB987" #"#ECEBC5""#C5D4C8" 
+st.markdown(
+        f""" 
+            <style>
+            div[data-baseweb="select"] > div {{
+            background-color: {active_color};
+            }}
+            </style>
+        """, unsafe_allow_html=True)
+
 user_source_selected = st.sidebar.selectbox("data source folder", options=ss.extract_user_raw_data_folders(raw_data_path), label_visibility="collapsed")
 
 st.header("METADATA: GENERATE", divider="gray")
