@@ -2,7 +2,7 @@
 
 # Base mount point of your USB drive
 USB_MOUNT="/mnt/madhekar/ZMEDIA-META/"
-SRC_ROOT=""/mnt/zmedia/home-media-app/data/app-data/static-metadata/"
+SRC_ROOT="/mnt/zmedia/home-media-app/data/app-data/static-metadata/"
 
 # 1. Safety Check: Verify the USB drive is actually mounted
 if ! mountpoint -q "$USB_MOUNT"; then
