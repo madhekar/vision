@@ -15,7 +15,7 @@ fi
 declare -A SYNC_PAIRS=(
     ["$SRC_ROOT/faces/"]="$USB_MOUNT/zmedia/static-metadata/faces/"
     ["$SRC_ROOT/filter/"]="$USB_MOUNT/zmedia/static-metadata/filter/"
-    ["$SRC_ROOT/locations/"]="$USB_MOUNT/static-metadata/locations/"
+    ["$SRC_ROOT/locations/"]="$USB_MOUNT/zmedia/static-metadata/locations/"
 )
 
 # 3. Rsync options
