@@ -12,11 +12,6 @@ fi
 
 # 2. Define Source -> Destination pairs. "/mnt/zmedia/home-media-app/data/app-data/static-metadata/faces/"
 # Format: ["Source Path"]="Destination Path on USB"
-'''
-    ["$SRC_ROOT/faces/"]="$USB_MOUNT/zmedia/static-metadata/faces/"
-    ["$SRC_ROOT/filter/"]="$USB_MOUNT/zmedia/static-metadata/filter/"
-    ["$SRC_ROOT/locations/default/"]="$USB_MOUNT/zmedia/static-metadata/locations/default/"
-'''
 declare -A SYNC_PAIRS=(
     ["$$USB_MOUNT/zmedia/static-metadata/faces/"]="$TARGET_ROOT/faces/"
     ["$USB_MOUNT/zmedia/static-metadata/filter/"]="$TARGET_ROOT/faces/"
