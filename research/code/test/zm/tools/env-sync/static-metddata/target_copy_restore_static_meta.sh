@@ -14,7 +14,7 @@ fi
 # Format: ["Source Path"]="Destination Path on USB"
 declare -A SYNC_PAIRS=(
     ["$$USB_MOUNT/zmedia/static-metadata/faces/"]="$TARGET_ROOT/faces/"
-    ["$USB_MOUNT/zmedia/static-metadata/filter/"]="$TARGET_ROOT/faces/"
+    ["$USB_MOUNT/zmedia/static-metadata/filter/"]="$TARGET_ROOT/filter/"
     ["$$USB_MOUNT/zmedia/static-metadata/locations/default/"]="$TARGET_ROOT/locations/default/"
 )
 
