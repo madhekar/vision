@@ -1,8 +1,8 @@
 #!/bin/bash
 
 # Base mount point of your USB drive
-USB_MOUNT="/mnt/madhekar/ZMEDIA-META/"
-SRC_ROOT="/mnt/zmedia/home-media-app/data/app-data/static-metadata/"
+USB_MOUNT="/media/madhekar/ZMEDIA-META"
+SRC_ROOT="/mnt/zmdata/home-media-app/data/app-data/static-metadata"
 
 # 1. Safety Check: Verify the USB drive is actually mounted
 if ! mountpoint -q "$USB_MOUNT"; then
@@ -15,7 +15,7 @@ fi
 declare -A SYNC_PAIRS=(
     ["$SRC_ROOT/faces/"]="$USB_MOUNT/zmedia/static-metadata/faces/"
     ["$SRC_ROOT/filter/"]="$USB_MOUNT/zmedia/static-metadata/filter/"
-    ["$SRC_ROOT/locations/"]="$USB_MOUNT/static-metadata/locations/"
+    ["$SRC_ROOT/locations/default/"]="$USB_MOUNT/zmedia/static-metadata/locations/default/"
 )
 
 # 3. Rsync options
