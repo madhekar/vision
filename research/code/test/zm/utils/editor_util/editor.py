@@ -274,7 +274,7 @@ def editLocations(files, page, batch_size, row_size ,dc, ds, dl, modality="I"):
     
     lat, lon, dt, label = "","","",""
     for image in batch:
-
+        image = image.str.strip()
         with grid[col]:
             c1, c2 = st.columns([1.0, 1.0], gap="small", vertical_alignment="top")
 
