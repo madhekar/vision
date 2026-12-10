@@ -371,7 +371,15 @@ def execute(user_source_selected):
         static_metadata_file
     ) = config.preprocess_config_load()
 
+    '''
+        source_list = extract_user_raw_data_folders(raw_data_path)
+        index_value = 0 if not st.session_state['user_source'].strip() else options_list.index(st.session_state["user_source"])
+        user_source_selected = st.selectbox("data source folder", options=options_list,label_visibility="collapsed", index=index_value)
+        st.session_state["user_source"] = user_source_selected
+    '''   
+    
     static_metadata_path = os.path.join(static_metadata_path, user_source_selected)
+
     # add user data source to image input and metadata output paths
     image_dir_path = os.path.join(image_dir_path, user_source_selected)
     number_of_files = mu.count_files_in_path(image_dir_path)

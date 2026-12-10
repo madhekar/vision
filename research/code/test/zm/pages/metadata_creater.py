@@ -17,7 +17,12 @@ st.markdown(
             </style>
         """, unsafe_allow_html=True)
 
-user_source_selected = st.sidebar.selectbox("data source folder", options=ss.extract_user_raw_data_folders(raw_data_path), label_visibility="collapsed")
+
+
+source_list = ss.extract_user_raw_data_folders(raw_data_path)
+index_value = 0 if not st.session_state['user_source'].strip() else source_list.index(st.session_state["user_source"])
+user_source_selected = st.sidebar.selectbox("data source folder", options=source_list, label_visibility="collapsed", index=index_value)
+st.session_state["user_source"] = user_source_selected
 
 st.header("METADATA: GENERATE", divider="gray")
 

@@ -555,11 +555,17 @@ def execute():
     arc_folder_name = mu.get_foldername_by_datetime()
 
     st.sidebar.subheader("Storage Source", divider="gray")
+
+
+    source_list = ss.extract_user_raw_data_folders(raw_data_path)
+    index_value = 0 if not st.session_state['user_source'].strip() else source_list.index(st.session_state["user_source"])
     user_source_selected = st.sidebar.selectbox(
         "data source folder",
-        options=ss.extract_user_raw_data_folders(raw_data_path),
+        options=source_list,
         label_visibility="collapsed",
+        index=index_value
     )
+    st.session_state["user_source"] = user_source_selected
 
     image_initial_path = os.path.join(image_initial_path, user_source_selected)
     video_initial_path = os.path.join(video_initial_path, user_source_selected)
