@@ -76,7 +76,10 @@ def exe():
     st.sidebar.subheader("SELECT DATA SOURCE", divider="gray")
     c1,c2 = st.sidebar.columns([.7,.3])
     with c1:
-        user_source_selected = st.selectbox("data source folder", options=extract_user_raw_data_folders(raw_data_path),label_visibility="collapsed", index=0)
+        options_list = extract_user_raw_data_folders(raw_data_path)
+        index_value = 0 if not st.session_state['user_source'].strip() else options_list.index[st.session_state["user_source"]]
+        user_source_selected = st.selectbox("data source folder", options=options_list,label_visibility="collapsed", index=index_value)
+        st.session_state["user_source"] = user_source_selected
     with c2:
         retro = st.checkbox("Retro")    
 

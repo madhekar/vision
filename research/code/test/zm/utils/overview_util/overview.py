@@ -359,6 +359,10 @@ def display_folder_details(dfi, dfv, dfd, dfa, dfn):
 
 def execute():
     (rdp, idp, adp, fdp, opl) = extract_folder_paths() 
+
+    # if "user_selection" not in st.session_state:
+    #        st.session_state["user_source"] = ""
+
     
     efs = ss.extract_user_raw_data_folders(rdp)
 
