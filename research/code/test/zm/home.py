@@ -127,7 +127,7 @@ def main():
     #add_logo("./assets/zmedia_logo.png", height=200)
     st.logo("assets/zm_logo_2.png", size="large") #zm/assets/zm_logo-Picsart-BackgroundRemover.png
 
-    if "user_selection" not in st.session_state:
+    if "user_source" not in st.session_state:
            st.session_state["user_source"] = ""
     
     if current_os == "LINUX":

@@ -368,13 +368,22 @@ def execute():
     if 'global_user_source' not in st.session_state:
         st.session_state['global_user_source'] = ""
 
+    '''
+        source_list = extract_user_raw_data_folders(raw_data_path)
+        index_value = 0 if not st.session_state['user_source'].strip() else options_list.index(st.session_state["user_source"])
+        user_source_selected = st.selectbox("data source folder", options=options_list,label_visibility="collapsed", index=index_value)
+        st.session_state["user_source"] = user_source_selected
+    '''    
+
     st.sidebar.subheader("Storage Source", divider="gray")
-    user_source_selected = st.sidebar.selectbox(
-        "data source folder",
-        options=ss.extract_user_raw_data_folders(rdp),
-        label_visibility="collapsed",
-        #on_change=remove_initialization_on_device_change()
-    )
+    source_list = ss.extract_user_raw_data_folders(rdp)
+    if len(source_list) > 0:
+       index_value = 0 if st.session_state['user_source'] == "" else source_list.index(st.session_state["user_source"])
+       user_source_selected = st.sidebar.selectbox("data source folder", options=ss.extract_user_raw_data_folders(rdp), label_visibility="collapsed", index=index_value)
+
+       st.session_state["user_source"] = user_source_selected
+       print(f"---->>> {user_source_selected} --- {st.session_state['user_source']}")
+
     #print('---->', user_source_selected)
     if st.session_state['global_user_source'] != user_source_selected:
         print(f"--->:{st.session_state['global_user_source']} : {user_source_selected}")

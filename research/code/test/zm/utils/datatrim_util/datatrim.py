@@ -86,6 +86,10 @@ def execute():
 
     '''
     select data source to trim data
+        options_list = extract_user_raw_data_folders(raw_data_path)
+        index_value = 0 if not st.session_state['user_source'].strip() else options_list.index(st.session_state["user_source"])
+        user_source_selected = st.selectbox("data source folder", options=options_list,label_visibility="collapsed", index=index_value)
+        st.session_state["user_source"] = user_source_selected
     ''' 
     source_list = []
     #source_list = get_external_devices(get_user())
@@ -100,8 +104,9 @@ def execute():
         """, unsafe_allow_html=True)
     source_list = ss.extract_user_raw_data_folders(raw_data_path)
     if len(source_list) > 0:
-       ext = st.sidebar.selectbox(label="Select Source", options=source_list)
-
+       index_value = 0 if not st.session_state['user_source'].strip() else source_list.index[st.session_state["user_source"]]
+       ext = st.sidebar.selectbox(label="Select Source", options=source_list, label_visibility="collapsed", index=index_value)
+       st.session_state["user_source"] = ext
 
     st.sidebar.caption("Check Folders To Trim")
     #placeholder = st.empty()
