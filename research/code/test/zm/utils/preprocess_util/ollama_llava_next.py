@@ -80,7 +80,7 @@ async def caption_image(img):
             think=False
        )
        print(result)
-       ect.update_tags_value_for_pic_frames(image_path, result["message"]["content"])
+       ect.update_tags_value_for_pic_frames(img, result["message"]["content"])
        return result["message"]["content"]  
     
 async def describe_image( img_path, ppt, location):
