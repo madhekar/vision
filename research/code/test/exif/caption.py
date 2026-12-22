@@ -4,5 +4,4 @@ exiftool -overwrite_original \
   -XMP-dc:Description="Beach trip, August 2026" \
   -EXIF:ImageDescription="Beach trip, August 2026" \
   photo.jpg
-  
 '''
