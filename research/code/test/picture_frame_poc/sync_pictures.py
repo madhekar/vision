@@ -66,6 +66,9 @@ class PiImageSync:
     finally:
       ssh.close()
 
+    # def prep_images_collection(self, root_folder: str) :
+
+    #    if 
 
 # --- Example Usage ---
 if __name__ == "__main__":
