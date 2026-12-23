@@ -3,6 +3,26 @@ from pathlib import Path
 import paramiko
 
 
+'''
+madhekar@madhekar-UM690:~$ sudo tailscale status --web
+[sudo] password for madhekar:          
+Serving Tailscale status at http://127.0.0.1:8384/ ...
+^C
+madhekar@madhekar-UM690:~$ sudo tailscale status
+Logged out.
+madhekar@madhekar-UM690:~$ sudo tailscale up --force-reauth
+
+To authenticate, visit:
+
+	https://login.tailscale.com/a/gd602132a86c7057
+
+Success.
+madhekar@madhekar-UM690:~$ sudo tailscale set --webclient=true
+
+
+'''
+
+
 class PiImageSync:
 
   def __init__(
@@ -73,34 +93,13 @@ class PiImageSync:
 # --- Example Usage ---
 if __name__ == "__main__":
   # Replace with your Raspberry Pi's details
-  PI_HOST = "192.168.68.139"  # or IP address like "192.168.1.50"
+  PI_HOST = "192.109.185.27"  # tailscale or IP address like "192.168.68.139"
   PI_USER = "pi"
   PI_PASS = "pi"  # Or set to None and use key_path="~/.ssh/id_rsa"
 
   REMOTE_FOLDER = "/home/pi/Pictures/"
 
   # Fixed set of images to send
-  IMAGES_TO_SEND = [
-"/home/madhekar/IMAG0943.jpg", 
-"/home/madhekar/IMAG0944.jpg" ,
-"/home/madhekar/IMAG1375.jpg" ,
-"/home/madhekar/IMAG2394.jpg" ,
-"/home/madhekar/IMG_0020.JPG" ,
-"/home/madhekar/IMG_0021.JPG", 
-"/home/madhekar/IMG_0224.PNG", 
-"/home/madhekar/IMG_1058.JPG", 
-"/home/madhekar/IMG_1083.JPG", 
-"/home/madhekar/IMG_1217.JPG", 
-"/home/madhekar/IMG_1517.JPG", 
-"/home/madhekar/IMG_1740.JPG", 
-"/home/madhekar/IMG_9316.PNG", 
-"/home/madhekar/IMG_9320-1.PNG", 
-"/home/madhekar/IMG_9326.PNG", 
-"/home/madhekar/IMG_9331.PNG", 
-"/home/madhekar/IMG_9339.PNG", 
-"/home/madhekar/IMG_9352.PNG", 
-"/home/madhekar/IMG_9368.PNG"
-  ]
-
+  items_to_send = os.listdir("/home/madhekar/raspberry_frame/kiddo")
   syncer = PiImageSync(host=PI_HOST, username=PI_USER, password=PI_PASS)
-  syncer.sync_images(local_image_paths=IMAGES_TO_SEND, remote_dir=REMOTE_FOLDER)
+  syncer.sync_images(local_image_paths=items_to_send, remote_dir=REMOTE_FOLDER)
