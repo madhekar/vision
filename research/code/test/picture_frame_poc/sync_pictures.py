@@ -1,5 +1,6 @@
 import os
 from pathlib import Path
+from pathlib import Path
 import paramiko
 
 
@@ -93,13 +94,16 @@ class PiImageSync:
 # --- Example Usage ---
 if __name__ == "__main__":
   # Replace with your Raspberry Pi's details
-  PI_HOST = "192.109.185.27"  # tailscale or IP address like "192.168.68.139"
+  PI_HOST = "100.109.185.27"  # tailscale or IP address like "192.168.68.139"
   PI_USER = "pi"
   PI_PASS = "pi"  # Or set to None and use key_path="~/.ssh/id_rsa"
 
   REMOTE_FOLDER = "/home/pi/Pictures/"
 
   # Fixed set of images to send
-  items_to_send = os.listdir("/home/madhekar/raspberry_frame/kiddo")
+  #items_to_send = os.listdir("/home/madhekar/raspberry_frame/kiddo")
+
+  folder = Path("/home/madhekar/raspberry_frame/kiddo")
+  items_to_send = [f for f in folder.iterdir() if f.is_fifo()]
   syncer = PiImageSync(host=PI_HOST, username=PI_USER, password=PI_PASS)
   syncer.sync_images(local_image_paths=items_to_send, remote_dir=REMOTE_FOLDER)
