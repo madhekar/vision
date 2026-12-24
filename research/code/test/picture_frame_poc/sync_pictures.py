@@ -102,8 +102,9 @@ if __name__ == "__main__":
 
   # Fixed set of images to send
   #items_to_send = os.listdir("/home/madhekar/raspberry_frame/kiddo")
-
-  folder = Path("/home/madhekar/raspberry_frame/kiddo")
-  items_to_send = [f for f in folder.iterdir() if f.is_fifo()]
+  # /home/madhekar/raspberry_frame/selected
+  
+  folder = Path("/home/madhekar/raspberry_frame/selected")
+  items_to_send = [f for f in folder.iterdir() if f.is_file()]
   syncer = PiImageSync(host=PI_HOST, username=PI_USER, password=PI_PASS)
   syncer.sync_images(local_image_paths=items_to_send, remote_dir=REMOTE_FOLDER)
